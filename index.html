@@ -19,6 +19,7 @@
     padding: 60px 20px 40px;
     border-bottom: 1px solid #2a1a4a;
   }
+  /* АНИМАЦИЯ ЗАГОЛОВКА */
   h1 {
     font-size: 3em;
     letter-spacing: 4px;
@@ -26,8 +27,13 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+    animation: pulseGlow 3s infinite alternate;
   }
+  @keyframes pulseGlow {
+    0% { text-shadow: 0 0 10px rgba(139, 92, 246, 0.2); }
+    100% { text-shadow: 0 0 40px rgba(236, 72, 153, 0.6); }
+  }
+  
   .tagline {
     color: #888;
     margin-top: 10px;
@@ -37,7 +43,7 @@
   main {
     max-width: 900px;
     margin: 0 auto;
-    padding: 50px 20px;
+    padding: 40px 20px;
   }
   h2 {
     text-align: center;
@@ -48,7 +54,7 @@
   }
   .games {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
   }
   .game-card {
@@ -56,53 +62,48 @@
     border: 1px solid #2a1a4a;
     border-radius: 12px;
     padding: 25px;
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
   }
   .game-card:hover {
     transform: translateY(-6px);
-    border-color: #8b5cf6;
     box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
   }
-  .game-card h3 {
-    color: #ec4899;
-    margin-bottom: 10px;
-    font-size: 1.3em;
-  }
-  .game-card p {
-    color: #999;
-    font-size: 0.95em;
-  }
-  .badge {
-    display: inline-block;
-    background: #8b5cf6;
-    color: #fff;
-    font-size: 0.7em;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-top: 12px;
-    letter-spacing: 1px;
-  }
-  footer {
-    text-align: center;
-    padding: 40px 20px;
-    color: #555;
-    border-top: 1px solid #2a1a4a;
-    font-size: 0.9em;
-  }
-  .btn {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 14px 32px;
+  .game-card h3 { color: #ec4899; margin-bottom: 10px; font-size: 1.3em; }
+  .game-card p { color: #999; font-size: 0.95em; flex-grow: 1; margin-bottom: 15px; }
+  
+  .play-btn {
+    display: inline-block; text-align: center; padding: 12px 20px;
     background: linear-gradient(90deg, #8b5cf6, #ec4899);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: opacity 0.3s;
+    color: #fff; text-decoration: none; border-radius: 8px;
+    font-weight: bold; transition: opacity 0.3s; border: none;
   }
-  .btn:hover { opacity: 0.85; }
+  .play-btn:hover { opacity: 0.85; }
+  .badge {
+    display: inline-block; background: #222; color: #888;
+    font-size: 0.85em; padding: 12px 20px; border-radius: 8px;
+    text-align: center; font-weight: bold; border: 1px dashed #444;
+  }
+
+  /* СТИЛИ ДЛЯ БЛОКА "О НАС" */
+  .about-section {
+    margin-top: 50px;
+    background: rgba(21, 18, 31, 0.6);
+    border: 1px solid #2a1a4a;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+  }
+  .about-section h2 { color: #ec4899; margin-bottom: 15px; }
+  .about-section p { color: #aaa; font-size: 1.05em; }
+
+  footer {
+    text-align: center; padding: 40px 20px; color: #555;
+    border-top: 1px solid #2a1a4a; font-size: 0.9em; margin-top: 40px;
+  }
+  footer a { color: #8b5cf6; text-decoration: none; transition: color 0.3s; }
+  footer a:hover { color: #ec4899; }
 </style>
 </head>
 <body>
@@ -116,30 +117,33 @@
   <h2>Наши игры</h2>
   <div class="games">
     <div class="game-card">
-      <h3>Shadow Realm</h3>
-      <p>Мрачное приключение в мире теней и загадок.</p>
-      <span class="badge">СКОРО</span>
+      <h3>Генератор машин</h3>
+      <p>Создавай, тюнингуй и испытывай свои уникальные автомобили в этой увлекательной игре!</p>
+      <a href="https://www.rustore.ru/catalog/app/com.my.cargame" target="_blank" class="play-btn">Скачать в RuStore</a>
     </div>
     <div class="game-card">
-      <h3>Night Hunters</h3>
-      <p>Охота на монстров под покровом ночи.</p>
-      <span class="badge">СКОРО</span>
-    </div>
-    <div class="game-card">
-      <h3>Dark Escape</h3>
-      <p>Выберись из заброшенного особняка живым.</p>
+      <h3>Лабиринт с монстрами</h3>
+      <p>Сможешь ли ты найти выход из смертельно опасного лабиринта, пока тебя преследуют монстры?</p>
       <span class="badge">СКОРО</span>
     </div>
   </div>
 
-  <div style="text-align:center;">
-    <a href="#" class="btn">Связаться с нами</a>
+  <!-- БЛОК О НАС -->
+  <div class="about-section">
+    <h2>О нас</h2>
+    <p>Мы — независимая студия <b>Dark Games</b>. Мы создаем атмосферные и увлекательные игры для мобильных устройств. Наш девиз: «Погрузись в темноту». Спасибо, что играете в наши проекты!</p>
   </div>
 </main>
 
 <footer>
-  © 2025 Dark Games. Все права защищены.
+  © <span id="year"></span> Dark Games. Все права защищены.<br><br>
+  <!-- ССЫЛКА НА ПОЛИТИКУ -->
+  <a href="privacy.html">Политика конфиденциальности</a>
 </footer>
 
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
 </body>
-  </html>
+</html>
