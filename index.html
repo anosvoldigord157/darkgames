@@ -1,149 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dark Games</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #0a0a0f;
-    color: #e0e0e0;
-    line-height: 1.6;
-    min-height: 100vh;
-    background-image: radial-gradient(circle at 50% 0%, #1a0a2e 0%, #0a0a0f 60%);
-  }
-  header {
-    text-align: center;
-    padding: 60px 20px 40px;
-    border-bottom: 1px solid #2a1a4a;
-  }
-  /* АНИМАЦИЯ ЗАГОЛОВКА */
-  h1 {
-    font-size: 3em;
-    letter-spacing: 4px;
-    background: linear-gradient(90deg, #8b5cf6, #ec4899);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: pulseGlow 3s infinite alternate;
-  }
-  @keyframes pulseGlow {
-    0% { text-shadow: 0 0 10px rgba(139, 92, 246, 0.2); }
-    100% { text-shadow: 0 0 40px rgba(236, 72, 153, 0.6); }
-  }
-  
-  .tagline {
-    color: #888;
-    margin-top: 10px;
-    font-size: 1.1em;
-    letter-spacing: 2px;
-  }
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px;
-  }
-  h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #a78bfa;
-    letter-spacing: 2px;
-    font-size: 1.6em;
-  }
-  .games {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-  .game-card {
-    background: linear-gradient(145deg, #15121f, #1e1a2e);
-    border: 1px solid #2a1a4a;
-    border-radius: 12px;
-    padding: 25px;
-    transition: transform 0.3s, box-shadow 0.3s;
-    display: flex;
-    flex-direction: column;
-  }
-  .game-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
-  }
-  .game-card h3 { color: #ec4899; margin-bottom: 10px; font-size: 1.3em; }
-  .game-card p { color: #999; font-size: 0.95em; flex-grow: 1; margin-bottom: 15px; }
-  
-  .play-btn {
-    display: inline-block; text-align: center; padding: 12px 20px;
-    background: linear-gradient(90deg, #8b5cf6, #ec4899);
-    color: #fff; text-decoration: none; border-radius: 8px;
-    font-weight: bold; transition: opacity 0.3s; border: none;
-  }
-  .play-btn:hover { opacity: 0.85; }
-  .badge {
-    display: inline-block; background: #222; color: #888;
-    font-size: 0.85em; padding: 12px 20px; border-radius: 8px;
-    text-align: center; font-weight: bold; border: 1px dashed #444;
-  }
-
-  /* СТИЛИ ДЛЯ БЛОКА "О НАС" */
-  .about-section {
-    margin-top: 50px;
-    background: rgba(21, 18, 31, 0.6);
-    border: 1px solid #2a1a4a;
-    border-radius: 12px;
-    padding: 30px;
-    text-align: center;
-  }
-  .about-section h2 { color: #ec4899; margin-bottom: 15px; }
-  .about-section p { color: #aaa; font-size: 1.05em; }
-
-  footer {
-    text-align: center; padding: 40px 20px; color: #555;
-    border-top: 1px solid #2a1a4a; font-size: 0.9em; margin-top: 40px;
-  }
-  footer a { color: #8b5cf6; text-decoration: none; transition: color 0.3s; }
-  footer a:hover { color: #ec4899; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Games — Лабиринт с монстрами</title>
+<meta name="description" content="Dark Games — студия хоррор-игр. Лабиринт с монстрами: офлайн-хоррор от первого лица с лабиринтами, боями и тремя главами.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <h1>DARK GAMES</h1>
-  <p class="tagline">ПОГРУЗИСЬ В ТЕМНОТУ</p>
+<header class="top">
+  <a class="logo" href="#">Dark Games</a>
+  <nav>
+    <a href="#game">Игра</a>
+    <a href="#chapters">Главы</a>
+    <a href="#team">Команда</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
 </header>
 
 <main>
-  <h2>Наши игры</h2>
-  <div class="games">
-    <div class="game-card">
-      <h3>Генератор машин</h3>
-      <p>Создавай, тюнингуй и испытывай свои уникальные автомобили в этой увлекательной игре!</p>
-      <a href="https://www.rustore.ru/catalog/app/com.my.cargame" target="_blank" class="play-btn">Скачать в RuStore</a>
-    </div>
-    <div class="game-card">
-      <h3>Лабиринт с монстрами</h3>
-      <p>Сможешь ли ты найти выход из смертельно опасного лабиринта, пока тебя преследуют монстры?</p>
-      <span class="badge">СКОРО</span>
-    </div>
-  </div>
 
-  <!-- БЛОК О НАС -->
-  <div class="about-section">
-    <h2>О нас</h2>
-    <p>Мы — независимая студия <b>Dark Games</b>. Мы создаем атмосферные и увлекательные игры для мобильных устройств. Наш девиз: «Погрузись в темноту». Спасибо, что играете в наши проекты!</p>
-  </div>
+  <section class="hero">
+    <p class="small">Dark Games представляет</p>
+    <h1>Лабиринт с монстрами</h1>
+    <p class="lead">Хоррор от первого лица. Школа, лес, замок и пещера. Прячься, сражайся и найди выход.</p>
+    <p class="cta">
+      <a class="btn" href="https://t.me/darkgamesplay">Следить за новостями</a>
+    </p>
+    <p class="note">Игра выходит в RuStore. Ссылка появится здесь после публикации.</p>
+  </section>
+
+  <section id="game">
+    <h2>Об игре</h2>
+    <p>Ты проснулся в заброшенной школе, и выхода нет. Из коридоров, подвала и лабиринтов за тобой следят монстры. Прячься, ищи ключи и страницы дневника, разгадывай загадки и найди дорогу наружу.</p>
+    <p>Но школа — только первая глава. Дальше тебя ждут ночной лес, заснеженная деревня и огромный замок, где придётся взять в руки меч, и пещера, где живут самые страшные существа.</p>
+    <ul class="features">
+      <li>Три главы с сюжетом</li>
+      <li>Вид от первого лица в 3D</li>
+      <li>Погони, стражи и резкие скримеры</li>
+      <li>Бои на мечах: удар и блок</li>
+      <li>Новогоднее оформление со снегом (его можно отключить)</li>
+      <li>Работает без интернета</li>
+      <li>Без рекламы и без регистрации</li>
+      <li>Режим низкой графики для слабых телефонов</li>
+    </ul>
+    <p class="warn">Внимание: в игре есть страшные сцены и внезапные звуки. Не рекомендуется впечатлительным людям и детям.</p>
+  </section>
+
+  <section id="chapters">
+    <h2>Главы</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Глава 1. Школа</h3>
+        <p>Коридоры, подвал и подъезд. Прячься от тех, кто охотится за тобой.</p>
+      </article>
+      <article class="card">
+        <h3>Глава 2. Лес и замок</h3>
+        <p>Ночной лес, костёр с загадочным дедом и замок, который охраняют рыцари.</p>
+      </article>
+      <article class="card">
+        <h3>Глава 3. Король и пещера</h3>
+        <p>Тронный зал, подвал и пещера. Последние бои и ответы на вопросы.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>Команда</h2>
+    <dl class="team">
+      <dt>Автор игры и руководитель проекта</dt><dd>Anos Voldigord</dd>
+      <dt>Идея и сюжет</dt><dd>Anos Voldigord и VyuGin</dd>
+      <dt>Геймдизайн</dt><dd>Anos Voldigord</dd>
+      <dt>Главный тестировщик</dt><dd>Mihail Ermakov</dd>
+      <dt>Тестеры</dt><dd>Bogdan Edzieu, Matvey Morozov</dd>
+      <dt>Студия</dt><dd>Dark Games</dd>
+    </dl>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <p>Новости, вопросы и сообщения об ошибках:</p>
+    <ul class="links">
+      <li><a href="https://t.me/darkgamesplay">Telegram</a></li>
+      <li><a href="https://vk.ru/darkgamesplay666">ВКонтакте</a></li>
+      <li><a href="https://lolka.gg/9qkUpflGT">Lolka</a></li>
+      <li><a href="mailto:darkgamespplay@gmail.com">darkgamespplay@gmail.com</a></li>
+    </ul>
+  </section>
+
 </main>
 
 <footer>
-  © <span id="year"></span> Dark Games. Все права защищены.<br><br>
-  <!-- ССЫЛКА НА ПОЛИТИКУ -->
-  <a href="privacy.html">Политика конфиденциальности</a>
+  <p>© 2026 Dark Games · <a href="privacy.html">Политика конфиденциальности</a></p>
 </footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
 
 </body>
 </html>
